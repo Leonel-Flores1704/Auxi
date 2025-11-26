@@ -1,4 +1,14 @@
 /* Estilos generales */
+*{
+  font-family: 'Poppins', sans-serif !important;
+}
+ion-item {
+  --background: transparent !important;
+  --inner-padding-end: 0;
+  --inner-padding-start: 0;
+  border: none !important;
+}
+
 .login-box {
   display: flex;
   flex-direction: column;
@@ -6,13 +16,13 @@
   justify-content: center;
   min-height: 100vh;
   padding: 20px;
-  background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+  background: #E0E0E0;
 }
 
 .login-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #1e3a5f;
+  color: #031C39;
   margin: 0;
   margin-bottom: 10px;
   text-align: center;
@@ -35,6 +45,62 @@
   max-width: 380px;
 }
 
+/* Contenedor de tabs (Sing Up / Log in) */
+.auth-btns {
+  display: flex;
+  justify-content: space-between; /* reparte a los extremos */
+  gap: 10px;                       /* separación entre botones */
+  margin: 0 0 25px 0;
+  background: transparent;         /* quita fondo negro que tenías */
+  width: 100%;
+}
+
+/* Si quieres que ocupen todo el ancho por igual */
+.auth-btn {
+  flex: 1;                         /* cada botón ocupa el mismo espacio */
+  border-radius: 20px;
+  height: 40px;
+  font-weight: 600;
+  text-transform: none;
+  padding: 0 14px;
+  display: flex;
+  justify-content: center;
+  
+}
+.signup-btn{
+  background-color: #031C39;
+}
+.signup-btn>a{
+  display: flex;
+  justify-content: center;
+  text-decoration: none;
+  color: #ffff;
+  font-weight: 600;
+}
+.login-btn{
+  background-color: #A2A2A2;
+}
+.login-btn>a{
+  display: flex;
+  justify-content: center;
+  text-decoration: none;
+  color: #ffff;
+  font-weight: 600;
+}
+/* Espaciado cuando usas flex:1 y gap, los botones quedan con separación correcta. */
+/* Botón activo (ejemplo para Sing Up) */
+
+/* Si usas IonButton que inyecta estilos, fuerza el font-family */
+.auth-btn, .auth-btn::part(native) {
+  font-family: var(--ion-font-family, 'Poppins', sans-serif) !important;
+}
+.custom-input {
+  padding-right: 150px !important;
+  
+}
+
+
+
 /* Estilos para IonInput */
 .login-box ion-input {
   --padding-start: 15px;
@@ -45,6 +111,7 @@
 }
 
 .login-box ion-input input {
+  width: 100% !important;
   border-radius: 10px !important;
   border: 1px solid #ddd !important;
   font-size: 0.95rem;
@@ -52,6 +119,7 @@
 
 .login-box ion-input input::placeholder {
   color: #999;
+  
 }
 
 /* Botón Entrar */
@@ -120,7 +188,7 @@
   padding: 12px;
   background: #f5f5f5;
   border: 1px solid #ddd;
-  border-radius: 10px;
+  border-radius: 30px;
   cursor: pointer;
   font-weight: 500;
   color: #333;
@@ -131,6 +199,62 @@
 .login-google:hover {
   background: #ebebeb;
   border-color: #ccc;
+}
+
+/* Layout botones auth */
+.auth-btns {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 25px;
+  width: 100%;
+}
+.auth-btn { flex: 1; border-radius: 22px; height: 42px; font-weight:600; }
+.signup-btn { --background: #0d3b66; --color: #fff; }
+.login-btn  { --background: transparent; border: 1px solid #ddd; color: #666; }
+
+/* Input + ojo */
+.custom-input { padding-right: 50px !important; }
+
+
+/* Si quieres que los botones no se peguen a los lados */
+.login-box > div:last-child { padding: 30px 18px; }
+/* Quita el gris por defecto del botón outline */
+.auth-btn::part(native) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 20px !important;
+  border: none !important;
+}
+
+/* Para asegurarte que NO queda ninguna sombra ni borde */
+.auth-btn.ion-color::part(native) {
+  background: transparent !important;
+}
+
+/* Si el contenedor aplica algo */
+.auth-btn{
+  --background: transparent !important;
+  --border-color: transparent !important;
+  --ripple-color: transparent !important; 
+}
+
+.login-main-btn::part(native) {
+  background: #001b3a !important;  /* azul oscuro */
+  color: #ffffff !important;       /* texto blanco */
+  border-radius: 25px !important;  /* bordes redondeados */
+  box-shadow: none !important;     /* quitar sombra gris */
+  padding: 12px 0 !important;
+  font-size: 18px;
+  font-weight: 500;
+  width: 90%;
+  font-family: 'poppins', sans-serif !important;
+}
+
+.recordar{
+  display: flex;
+  justify-content: center;
+  margin-top: 0px;
 }
 
 /* Responsivo */
